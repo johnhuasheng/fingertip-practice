@@ -1,0 +1,135 @@
+<div id="typing-finger-map">
+  <style>
+    #typing-finger-map { color: var(--foreground); }
+    #typing-finger-map .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-right: 96px; }
+    #typing-finger-map .top label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    #typing-finger-map .top select { max-width: 100%; }
+    #typing-finger-map .keyboard { width: 100%; display: block; margin: 12px 0; }
+    #typing-finger-map .keyboard text { fill: var(--foreground); font-weight: 500; }
+    #typing-finger-map .hand-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    #typing-finger-map .hand-name { font-weight: 500; margin-bottom: 8px; }
+    #typing-finger-map .finger-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 4px 0; }
+    #typing-finger-map .finger-name { min-width: 4em; display: inline-flex; align-items: center; gap: 6px; }
+    #typing-finger-map .swatch { width: 10px; height: 10px; display: inline-block; border-radius: 2px; background: var(--finger-color); }
+    #typing-finger-map .keys { word-spacing: 5px; }
+    #typing-finger-map .selected-detail { min-height: 2em; margin-top: 12px; }
+    @media (max-width: 520px) {
+      #typing-finger-map .hand-maps { grid-template-columns: 1fr; gap: 12px; }
+      #typing-finger-map .top { padding-right: 0; padding-top: 36px; }
+    }
+  </style>
+  <div class="top">
+    <label class="form-label" for="typing-finger-select">查看手指
+      <select id="typing-finger-select" class="form-select">
+        <option value="all">全部手指</option>
+        <option value="lp">左手小指</option>
+        <option value="lr">左手无名指</option>
+        <option value="lm">左手中指</option>
+        <option value="li">左手食指</option>
+        <option value="ri">右手食指</option>
+        <option value="rm">右手中指</option>
+        <option value="rr">右手无名指</option>
+        <option value="rp">右手小指</option>
+      </select>
+    </label>
+    <span class="text-small text-muted">键下短线 = 基准位置</span>
+  </div>
+  <svg class="keyboard" role="img" aria-label="常见 QWERTY 键盘的字母与标点指法分区"></svg>
+  <div class="hand-maps">
+    <div>
+      <div class="hand-name">左手 · 小指 → 食指</div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-4)"><span class="finger-name"><span class="swatch"></span>小指</span><span class="keys">Q A Z</span></div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-3)"><span class="finger-name"><span class="swatch"></span>无名指</span><span class="keys">W S X</span></div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-2)"><span class="finger-name"><span class="swatch"></span>中指</span><span class="keys">E D C</span></div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-1)"><span class="finger-name"><span class="swatch"></span>食指</span><span class="keys">R T F G V B</span></div>
+    </div>
+    <div>
+      <div class="hand-name">右手 · 食指 → 小指</div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-1)"><span class="finger-name"><span class="swatch"></span>食指</span><span class="keys">Y U H J N M</span></div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-2)"><span class="finger-name"><span class="swatch"></span>中指</span><span class="keys">I K ,</span></div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-3)"><span class="finger-name"><span class="swatch"></span>无名指</span><span class="keys">O L .</span></div>
+      <div class="finger-line" style="--finger-color:var(--viz-series-4)"><span class="finger-name"><span class="swatch"></span>小指</span><span class="keys">P ; /</span></div>
+    </div>
+  </div>
+  <div class="selected-detail" aria-live="polite">拇指负责空格；基准位置：左手 A S D F，右手 J K L ;。</div>
+  <script>
+    (() => {
+      const root = document.getElementById('typing-finger-map');
+      const svg = root.querySelector('.keyboard');
+      const select = root.querySelector('select');
+      const detail = root.querySelector('.selected-detail');
+      const ns = 'http://www.w3.org/2000/svg';
+      const fingers = {
+        lp: {name:'左手小指', home:'A', keys:'Q A Z', series:4},
+        lr: {name:'左手无名指', home:'S', keys:'W S X', series:3},
+        lm: {name:'左手中指', home:'D', keys:'E D C', series:2},
+        li: {name:'左手食指', home:'F', keys:'R T F G V B', series:1},
+        ri: {name:'右手食指', home:'J', keys:'Y U H J N M', series:1},
+        rm: {name:'右手中指', home:'K', keys:'I K ,', series:2},
+        rr: {name:'右手无名指', home:'L', keys:'O L .', series:3},
+        rp: {name:'右手小指', home:';', keys:'P ; /', series:4}
+      };
+      const rows = ['QWERTYUIOP', 'ASDFGHJKL;', 'ZXCVBNM,./'];
+      const owners = ['lp','lr','lm','li','li','ri','ri','rm','rr','rp'];
+      let selected = 'all';
+      function element(tag, attrs, value) {
+        const el = document.createElementNS(ns, tag);
+        for (const [key,val] of Object.entries(attrs)) el.setAttribute(key,val);
+        if (value !== undefined) el.textContent = value;
+        return el;
+      }
+      function draw() {
+        const width = Math.max(280, root.getBoundingClientRect().width);
+        const unit = (width - 12) / 10.7;
+        const height = Math.min(52, Math.max(38, unit * 0.8));
+        const totalHeight = height * 3 + 60;
+        svg.setAttribute('viewBox', `0 0 ${width} ${totalHeight}`);
+        svg.setAttribute('height', totalHeight);
+        svg.replaceChildren();
+        svg.append(element('desc', {}, '左手小指 Q A Z，无名指 W S X，中指 E D C，食指 R T F G V B；右手食指 Y U H J N M，中指 I K 逗号，无名指 O L 句号，小指 P 分号 斜杠。A S D F J K L 分号是基准位置。'));
+        rows.forEach((row, r) => {
+          [...row].forEach((key, c) => {
+            const owner = owners[c];
+            const f = fingers[owner];
+            const color = `var(--viz-series-${f.series})`;
+            const active = selected === 'all' || selected === owner;
+            const x = 6 + c * unit + r * unit * 0.25;
+            const y = 5 + r * height;
+            const group = element('g', {opacity: active ? 1 : 0.3});
+            group.append(element('rect', {x, y, width:unit-4, height:height-5, rx:4, fill:`color-mix(in srgb, ${color} ${selected === owner ? 36 : 18}%, transparent)`, stroke:'var(--border)', 'stroke-width':1}));
+            group.append(element('text', {x:x+(unit-4)/2, y:y+(height-5)/2, 'text-anchor':'middle', 'dominant-baseline':'middle'}, key));
+            if (key === f.home) {
+              group.append(element('line', {x1:x+(unit-4)*0.34, x2:x+(unit-4)*0.66, y1:y+height-12, y2:y+height-12, stroke:'var(--foreground)', 'stroke-width':2}));
+            }
+            svg.append(group);
+          });
+        });
+        const spaceX = width*0.26;
+        const spaceY = 5 + height*3 + 7;
+        svg.append(element('rect', {x:spaceX, y:spaceY, width:width*0.48, height:36, rx:4, fill:'var(--muted)', stroke:'var(--border)', 'stroke-width':1}));
+        svg.append(element('text', {x:width/2, y:spaceY+18, 'text-anchor':'middle', 'dominant-baseline':'middle'}, '空格 · 拇指'));
+      }
+      function apply(value) {
+        selected = value in fingers ? value : 'all';
+        select.value = selected;
+        detail.textContent = selected === 'all'
+          ? '拇指负责空格；基准位置：左手 A S D F，右手 J K L ;。'
+          : `${fingers[selected].name}：基准键 ${fingers[selected].home}；负责 ${fingers[selected].keys}。`;
+        draw();
+      }
+      select.addEventListener('change', () => {
+        apply(select.value);
+        if (window.openai && typeof window.openai.setWidgetState === 'function') {
+          window.openai.setWidgetState({modelContent:{selectedFinger: selected === 'all' ? '全部手指' : fingers[selected].name},privateContent:{selected}}).catch(() => {});
+        }
+      });
+      window.addEventListener('openai:set_globals', event => {
+        const state = event.detail && event.detail.globals && event.detail.globals.widgetState;
+        if (state && state.privateContent) apply(state.privateContent.selected);
+      });
+      const state = window.openai && window.openai.widgetState;
+      apply(state && state.privateContent ? state.privateContent.selected : 'all');
+      new ResizeObserver(draw).observe(root);
+    })();
+  </script>
+</div>

@@ -1,0 +1,86 @@
+[
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\指尖练习室\\index.html",
+    "RelativeDestination": "备份\\迁移前网页源码\\index.html",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\备份\\迁移前网页源码\\index.html",
+    "SHA256": "BD7A53EC19F87C06E7E4762D185491A7B13E584CE210F1FA74BCAE4CF192071C"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\指尖练习室\\style.css",
+    "RelativeDestination": "备份\\迁移前网页源码\\style.css",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\备份\\迁移前网页源码\\style.css",
+    "SHA256": "815052722101B3C59AD4EF9A3D3724D0E1CB1FB1FD5431743D82884C51F33E85"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\指尖练习室\\engine.js",
+    "RelativeDestination": "备份\\迁移前网页源码\\engine.js",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\备份\\迁移前网页源码\\engine.js",
+    "SHA256": "8504EA6F4FEDFE444E39B72A905E722ABC17944D8BACD9731A7062D05D6450AB"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\指尖练习室\\app.js",
+    "RelativeDestination": "备份\\迁移前网页源码\\app.js",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\备份\\迁移前网页源码\\app.js",
+    "SHA256": "3E319115AC88E02C05DBA259F076687AAC704C3D25BBE9064FAA39A62330FC58"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\指尖练习室\\启动练习.cmd",
+    "RelativeDestination": "备份\\迁移前网页源码\\启动练习.cmd",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\备份\\迁移前网页源码\\启动练习.cmd",
+    "SHA256": "C369A077A253E26E89B85071FB50BB426AB159E49027572D5F1F18497386F266"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\指尖练习室\\使用说明.txt",
+    "RelativeDestination": "备份\\迁移前网页源码\\使用说明.txt",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\备份\\迁移前网页源码\\使用说明.txt",
+    "SHA256": "90C8007436AFAAF5CC9A1269B9618AD12130290D5980722AD972C22DCECD2FAB"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\网页预览.jpg",
+    "RelativeDestination": "预览\\网页预览.jpg",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\预览\\网页预览.jpg",
+    "SHA256": "584F15C9836A8B3B6250832D18FE2AD76FECF3CD17D056BB32A5DE9B45DAC6AB"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\网页预览-96组练习.jpg",
+    "RelativeDestination": "预览\\网页预览-96组练习.jpg",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\预览\\网页预览-96组练习.jpg",
+    "SHA256": "4DE8A1B3CD33E960FCAB543CFA89E24E82453321D76FA70272DC6FD6FFA1478C"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\outputs\\指尖练习室.zip",
+    "RelativeDestination": "发布包\\指尖练习室.zip",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\发布包\\指尖练习室.zip",
+    "SHA256": "30A842708FE5D3F67D9BA5E428FDF0BB62FC42859C17054D7D5EDD624995A619"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\work\\指尖练习室-扩充前.zip",
+    "RelativeDestination": "备份\\指尖练习室-扩充前.zip",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\备份\\指尖练习室-扩充前.zip",
+    "SHA256": "0AF6E5F8DA0DC91C2894733589FCECC1E217E7FA2529417206CD49848EEC22F2"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\work\\check-typing.cjs",
+    "RelativeDestination": "工具\\check-typing.cjs",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\工具\\check-typing.cjs",
+    "SHA256": "30E6A4568BA3B5E02E5E447516F42CEC3D1FF904D68E7A44B40AD29E298B06B9"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\work\\package-typing.py",
+    "RelativeDestination": "工具\\package-typing.py",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\工具\\package-typing.py",
+    "SHA256": "7FDF500652AB996C45FF8EF2F22D0060CC1872AA92953E9B2BA084D2DC808584"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\Documents\\Codex\\2026-10-11\\ban\\work\\preview-typing.py",
+    "RelativeDestination": "工具\\preview-typing.py",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\工具\\preview-typing.py",
+    "SHA256": "EE74E5CEBD12BD78DEF51D49B54A634E81A048349E345514DBF00118BD2DD219"
+  },
+  {
+    "Source": "C:\\Users\\HJK\\.codex\\visualizations\\2026\\10\\11\\01a12aed-a7da-74d2-96cd-5fda3997a5b2\\typing-finger-map.html",
+    "RelativeDestination": "指法参考\\typing-finger-map.html",
+    "Destination": "C:\\Users\\HJK\\Desktop\\vibe coding作品\\指尖练习室\\指法参考\\typing-finger-map.html",
+    "SHA256": "10CF9F1F43CA1DC095F328DA3973521661E2A95076DB8A45523EF443B1843827"
+  }
+]
