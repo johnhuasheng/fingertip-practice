@@ -1,5 +1,25 @@
 # 指尖练习室
 
+从两根手指起步，循序练习多指打字。12 节课共 96 组练习，配有指法参考和网页预览。
+
+[打开在线演示](https://johnhuasheng.github.io/project-gallery/play/fingertip-practice/) · [手机与电脑浏览](https://johnhuasheng.github.io/project-gallery/fingertip-practice/) · [作品目录](https://johnhuasheng.github.io/project-gallery/)
+
+## 从这里开始
+
+- [指法参考](https://github.com/johnhuasheng/fingertip-practice/tree/main/%E6%8C%87%E6%B3%95%E5%8F%82%E8%80%83)
+- [练习引擎](https://github.com/johnhuasheng/fingertip-practice/blob/main/engine.js)
+- [使用说明](https://github.com/johnhuasheng/fingertip-practice/blob/main/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.txt)
+
+手机可查看项目介绍。在线操作建议使用电脑，部分交互依赖键盘、鼠标或 WebGL。
+
+[MIT 许可](./LICENSE) · MIT 仅适用于 johnhuasheng 有权许可的原创程序代码。第三方代码、教程与示例、课程文档、数据、模型、硬件设计、字体和影音图片均保留各自权利及原许可。
+
+---
+
+## 原项目文档
+
+# 指尖练习室
+
 适合从每只手只用一根手指开始学习多指打字。当前包含 12 节课、每节 8 组，共 96 组练习。
 
 本项目统一保存在 `C:\Users\HJK\Desktop\vibe coding作品\指尖练习室`。后续修改和新增文件均在这里进行。
